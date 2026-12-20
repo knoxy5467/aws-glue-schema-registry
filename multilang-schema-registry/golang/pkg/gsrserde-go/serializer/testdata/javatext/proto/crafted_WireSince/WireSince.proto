@@ -1,0 +1,6 @@
+syntax = "proto3";
+package uses;
+import "wire/extensions.proto";
+message Holder {
+  string name = 1 [(wire.since) = "1.0"];
+}

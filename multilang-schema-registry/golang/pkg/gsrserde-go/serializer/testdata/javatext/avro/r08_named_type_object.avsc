@@ -1,0 +1,1 @@
+{"type":"record","name":"R","namespace":"n","fields":[{"name":"a","type":{"type":"enum","name":"E","symbols":["A"]}},{"name":"b","type":{"type":"E","foo":1}},{"name":"c","type":{"type":"n.E","doc":"x"}}]}

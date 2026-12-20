@@ -1,0 +1,11 @@
+{
+	"definitions": {
+		"pos": {
+			"type": "integer",
+			"minimum": 0
+		}
+	},
+	"properties": {
+		"p": { "$ref": "#/definitions/pos" }
+	}
+}

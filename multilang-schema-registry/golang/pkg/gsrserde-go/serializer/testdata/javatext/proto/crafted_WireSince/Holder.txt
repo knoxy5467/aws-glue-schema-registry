@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package uses;
+
+import "wire/extensions.proto";
+
+message Holder {
+  string name = 1;
+}

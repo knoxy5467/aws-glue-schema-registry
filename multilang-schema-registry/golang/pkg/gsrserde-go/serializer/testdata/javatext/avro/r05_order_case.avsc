@@ -1,0 +1,1 @@
+{"type":"record","name":"R","fields":[{"name":"a","type":"int","order":"DESCENDING"},{"name":"b","type":"int","order":"Ignore"},{"name":"c","type":"int","order":"ASCENDING"}]}

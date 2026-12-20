@@ -1,0 +1,112 @@
+package crafted.two;
+
+import "google/protobuf/descriptor.proto";
+import "metadata/metadata.proto";
+import public "google/protobuf/any.proto";
+
+option java_package = "crafted.two.pkg";
+option java_outer_classname = "Coverage2Proto";
+option java_multiple_files = true;
+option cc_enable_arenas = false;
+option optimize_for = CODE_SIZE;
+
+message Base {
+  reserved "old_a";
+  reserved "old_b";
+  reserved 5 to 5;
+  reserved 7 to 9;
+
+  optional string name = 1 [default = "a\"b\\c\n\té"];
+
+  required int32 id = 2 [default = -7];
+
+  optional bytes blob = 3 [default = \001\377];
+
+  optional double ratio = 4 [default = inf];
+
+  optional double neg = 22 [default = -inf];
+
+  optional double nan = 23 [default = nan];
+
+  optional float f = 6 [default = 1.5];
+
+  optional float tiny = 24 [default = 1e-07];
+
+  optional .crafted.two.Kind kind = 10 [default = KIND_B];
+
+  optional bool flag = 25 [default = true];
+
+  optional int64 big = 26 [
+    jstype = JS_STRING,
+    default = 9007199254740993
+  ];
+
+  optional uint64 ubig = 27 [default = 18446744073709551615];
+
+  repeated int32 packed_ids = 12 [packed = true];
+
+  repeated int32 loose_ids = 13 [packed = false];
+
+  optional string cord = 14 [ctype = CORD];
+
+  optional string named = 16 [json_name = "customJson"];
+
+  optional int32 tagged = 17 [
+    deprecated = true,
+    metadata.metadata_key = "k",
+    metadata.metadata_value = "v"
+  ];
+
+  optional .crafted.two.Base.Grp grp = 11;
+
+  repeated .crafted.two.Base.ByNameEntry by_name = 21;
+
+  optional .google.protobuf.Any any = 28;
+
+  oneof pick {
+    string p1 = 18;
+    int32 p2 = 19;
+  }
+
+  extensions 100 to max;
+  extensions 50 to 60;
+
+  message Grp {
+    optional int32 gx = 1;
+  
+    repeated string gy = 2;
+  }
+
+  message ByNameEntry {
+    option map_entry = true;
+  
+    optional string key = 1;
+  
+    optional .crafted.two.Kind value = 2;
+  }
+
+  message Nested {
+    optional int32 n = 1;
+  }
+}
+
+enum Kind {
+  reserved "OLD_KIND";
+  option allow_alias = true;
+  KIND_UNSET = 0;
+  KIND_A = 1;
+  KIND_ALIAS = 1;
+  KIND_B = 2;
+}
+
+service Svc {
+  option deprecated = true;
+
+  rpc Unary (.crafted.two.Base) returns (.crafted.two.Base) {
+    option deprecated = true;
+    option idempotency_level = IDEMPOTENT;
+  };
+  rpc ServerStream (.crafted.two.Base) returns (stream .crafted.two.Base);
+  rpc ClientStream (stream .crafted.two.Base) returns (.crafted.two.Base);
+  rpc Bidi (stream .crafted.two.Base) returns (stream .crafted.two.Base);
+}

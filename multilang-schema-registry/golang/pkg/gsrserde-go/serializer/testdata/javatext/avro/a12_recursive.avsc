@@ -1,0 +1,1 @@
+{"type":"record","name":"Node","namespace":"example.avro","fields":[{"name":"value","type":"int"},{"name":"next","type":["null","Node"],"default":null}]}

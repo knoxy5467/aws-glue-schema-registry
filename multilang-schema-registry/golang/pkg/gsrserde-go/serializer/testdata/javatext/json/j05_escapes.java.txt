@@ -1,0 +1,1 @@
+{"$id":"https://example.com/s.json","type":"object","title":"café 😀","properties":{"s":{"type":"string","pattern":"^a\\.b$"}}}

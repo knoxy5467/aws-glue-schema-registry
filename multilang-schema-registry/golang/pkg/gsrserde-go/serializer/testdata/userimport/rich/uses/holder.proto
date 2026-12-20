@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package uses.rich;
+
+import "acme/custom.proto";
+import public "google/protobuf/timestamp.proto";
+
+option java_package = "com.example.uses";
+option java_multiple_files = true;
+option go_package = "example.com/uses";
+option optimize_for = SPEED;
+
+// Holder uses types from a file of the caller's own.
+message Holder {
+  acme.Custom custom = 1;
+  string name = 2;
+  repeated int64 ids = 3;
+  map<string, acme.Custom> by_key = 4;
+  google.protobuf.Timestamp at = 5;
+  optional int32 count = 6;
+  Kind kind = 7;
+  oneof choice {
+    string text = 8;
+    acme.Custom other = 9;
+  }
+  Inner inner = 10;
+  int32 old = 11 [deprecated = true];
+  string renamed = 12 [json_name = "alias"];
+  repeated int32 unpacked = 13 [packed = false];
+  string snake_case_name = 14;
+  double ratio = 15;
+  bytes blob = 16;
+  acme.Level level = 17;
+  reserved 20 to 25, 30;
+  reserved "gone", "lost";
+
+  message Inner {
+    acme.Level level = 1;
+    repeated Inner children = 2;
+  }
+
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_A = 1;
+    reserved 5;
+    reserved "KIND_OLD";
+  }
+}
+
+message Other {
+  bytes payload = 1;
+}
+
+enum Top {
+  option allow_alias = true;
+  TOP_UNSPECIFIED = 0;
+  TOP_ONE = 1;
+  TOP_UNO = 1;
+}
+
+service Lookup {
+  rpc Find (Holder) returns (Other);
+  rpc Watch (stream Holder) returns (stream Other) {
+    option deprecated = true;
+  }
+}

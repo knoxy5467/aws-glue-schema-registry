@@ -1,0 +1,1 @@
+{"type":"record","name":"Nums","namespace":"example.avro","fields":[{"name":"l","type":"long","default":9007199254740993},{"name":"nz","type":"double","default":-0.0},{"name":"big","type":"double","default":12345678901234567890},{"name":"f","type":"float","default":3},{"name":"d","type":"double","default":2}]}

@@ -1,0 +1,1 @@
+{"type":"record","name":"a.b.R","fields":[{"name":"e","type":{"type":"enum","name":"E","symbols":["X"]}},{"name":"e2","type":"a.b.E"},{"name":"e3","type":"E"},{"name":"o","type":{"type":"record","name":"c.S","fields":[{"name":"e4","type":"a.b.E"},{"name":"s2","type":["null","S"]},{"name":"r","type":"a.b.R"}]}},{"name":"s3","type":"c.S"}]}

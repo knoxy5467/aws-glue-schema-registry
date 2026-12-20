@@ -1,0 +1,1 @@
+{"type":"record","name":"R","namespace":"a","fields":[{"name":"i","type":{"type":"record","name":"I","fields":[]}},{"name":"j","type":{"type":"record","name":"J","fields":[]}},{"name":"k","type":{"type":"record","name":"K","fields":[]}}]}

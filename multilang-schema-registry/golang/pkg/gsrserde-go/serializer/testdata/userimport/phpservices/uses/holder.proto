@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package uses.php;
+
+import "acme/custom.proto";
+
+option php_class_prefix = "Pfx";
+option php_generic_services = true;
+option php_metadata_namespace = "Uses\\Meta";
+option php_namespace = "Uses\\Php";
+
+message Holder {
+  acme.Custom c = 1;
+}

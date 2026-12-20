@@ -1,0 +1,1 @@
+{"type":"record","name":"Props","namespace":"x","connect.name":"x.Props","custom":{"a":[1,2]},"fields":[{"name":"v","type":"int","extra":"yes"}]}

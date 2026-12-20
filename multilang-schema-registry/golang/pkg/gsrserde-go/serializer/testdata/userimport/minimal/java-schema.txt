@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package uses;
+
+import "acme/custom.proto";
+
+message Holder {
+  .acme.Custom c = 1;
+}

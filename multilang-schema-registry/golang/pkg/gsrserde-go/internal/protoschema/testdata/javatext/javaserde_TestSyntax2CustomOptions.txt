@@ -1,0 +1,106 @@
+package com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions;
+
+import "metadata/metadata.proto";
+
+message Address {
+  required string street = 1 [
+    metadata.metadata_key = "description",
+    metadata.metadata_value = "less than 40 characters"
+  ];
+
+  optional int32 zip = 2 [
+    metadata.metadata_key = "connect.schema",
+    metadata.metadata_value = "int8"
+  ];
+
+  optional string city = 3;
+
+  repeated .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.RentPerYearEntry rentPerYear = 4 [
+    metadata.metadata_key = "description",
+    metadata.metadata_value = "rent per year in USD"
+  ];
+
+  repeated .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.AddressTypeEntry addressType = 9;
+
+  repeated .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.PastOwnersEntry pastOwners = 12;
+
+  repeated int32 samples = 6 [packed = true];
+
+  repeated .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.PastAddressesEntry pastAddresses = 8;
+
+  oneof test_oneof {
+    string state = 5;
+    string country = 7 [
+      metadata.metadata_key = "description",
+      metadata.metadata_value = "country of residence"
+    ];
+  }
+
+  message RentPerYearEntry {
+    option map_entry = true;
+  
+    optional int32 key = 1;
+  
+    optional int32 value = 2;
+  }
+
+  message AddressTypeEntry {
+    option map_entry = true;
+  
+    optional string key = 1;
+  
+    optional .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.Type value = 2;
+  }
+
+  message ContactPersons {
+    required string name = 1;
+  
+    optional int32 phone = 2 [
+      metadata.metadata_key = "maximum number of characters",
+      metadata.metadata_value = "20"
+    ];
+  }
+
+  message PastOwnersEntry {
+    option map_entry = true;
+  
+    optional string key = 1;
+  
+    optional .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address.ContactPersons value = 2;
+  }
+
+  message PastAddressesEntry {
+    option map_entry = true;
+  
+    optional string key = 1;
+  
+    optional string value = 2;
+  }
+
+  enum Type {
+    OFFICE = 0;
+    APARTMENT = 1;
+    HOUSE = 2;
+  }
+}
+
+message Customer {
+  reserved 2 to 2;
+  reserved 15 to 15;
+  reserved 10 to 11;
+  reserved 800 to 899;
+
+  required string name = 1;
+
+  optional int32 balance = 3 [
+    metadata.metadata_key = "decimal.scale",
+    metadata.metadata_value = "10"
+  ];
+
+  extensions 100 to 199;
+  extensions 1000 to max;
+}
+
+service OriginalService {
+  rpc Foo (.com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Customer) returns (.com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.customoptions.Address);
+}

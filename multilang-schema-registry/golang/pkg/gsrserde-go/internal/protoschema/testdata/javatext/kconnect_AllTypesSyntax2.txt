@@ -1,0 +1,118 @@
+package com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2;
+
+import "additionalTypes/decimal.proto";
+import "google/type/date.proto";
+import "google/type/timeofday.proto";
+import "google/protobuf/timestamp.proto";
+import "metadata/metadata.proto";
+
+message AllTypes {
+  required int32 i32 = 1;
+
+  optional bool bool = 2;
+
+  optional bytes bytes = 3;
+
+  optional string str = 4;
+
+  optional int32 i8Optional = 5 [
+    metadata.metadata_key = "connect.schema",
+    metadata.metadata_value = "int8"
+  ];
+
+  optional int32 i16Optional = 6 [
+    metadata.metadata_key = "connect.schema",
+    metadata.metadata_value = "int16"
+  ];
+
+  optional int64 i64Optional = 7;
+
+  repeated string strArray = 8;
+
+  repeated int32 intArray = 9;
+
+  repeated bool boolArray = 10;
+
+  repeated .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.Customer customerArray = 25;
+
+  repeated .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.Colors colorArray = 26;
+
+  required .google.type.Date date = 11;
+
+  optional .google.type.TimeOfDay time = 12;
+
+  optional .google.protobuf.Timestamp timestamp = 13;
+
+  repeated .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.IntMapEntry intMap = 14;
+
+  repeated .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.BoolMapEntry boolMap = 15;
+
+  repeated .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.StrMapEntry strMap = 16;
+
+  optional .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.Colors color = 17;
+
+  required .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.Progress progress = 18;
+
+  required .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AddressAllTypes address = 21;
+
+  optional .com.amazonaws.services.schemaregistry.kafkaconnect.tests.syntax2.AllTypes.Customer customer = 22;
+
+  optional .additionalTypes.Decimal decimal = 23;
+
+  optional .additionalTypes.Decimal decimalWithScale = 24 [
+    metadata.metadata_key = "connect.decimal.scale",
+    metadata.metadata_value = "10"
+  ];
+
+  oneof order {
+    int32 id = 19;
+    bool paid = 20;
+  }
+
+  message IntMapEntry {
+    option map_entry = true;
+  
+    optional int32 key = 1;
+  
+    optional int32 value = 2;
+  }
+
+  message BoolMapEntry {
+    option map_entry = true;
+  
+    optional string key = 1;
+  
+    optional bool value = 2;
+  }
+
+  message StrMapEntry {
+    option map_entry = true;
+  
+    optional int32 key = 1;
+  
+    optional string value = 2;
+  }
+
+  message Customer {
+    required string name = 1;
+  }
+
+  enum Colors {
+    BLACK = 0;
+    RED = 1;
+    GREEN = 2;
+    BLUE = 3;
+  }
+}
+
+message AddressAllTypes {
+  required string street = 1;
+
+  required int32 zipcode = 2;
+}
+
+enum Progress {
+  INPROGRESS = 0;
+  REVIEW = 1;
+  DONE = 2;
+}

@@ -1,0 +1,1 @@
+org.apache.avro.SchemaParseException: Invalid or no size: {"type":"fixed","name":"F","size":16.0}

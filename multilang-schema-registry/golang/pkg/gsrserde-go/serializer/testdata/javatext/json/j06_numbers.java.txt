@@ -1,0 +1,1 @@
+{"type":"object","properties":{"n":{"type":"number","maximum":100.0,"multipleOf":0.1,"minimum":1.0,"default":0},"big":{"type":"number","maximum":100000000000000000000000}}}

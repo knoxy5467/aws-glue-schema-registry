@@ -1,0 +1,1 @@
+{"type":"record","name":"R","p":[1e3,1.50,-0,12345678901234567890,1e400,-0.0,"\u00e9\/\u001f",true,null,{"z":1,"a":{}}],"fields":[{"name":"a","type":"string","default":"\ud800x"}]}

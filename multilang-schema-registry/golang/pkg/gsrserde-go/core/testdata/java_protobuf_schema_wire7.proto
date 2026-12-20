@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package wire7.fixture;
+
+message Zeta {
+  string name = 1;
+}
+
+message Alpha {
+  .wire7.fixture.Alpha.Inner inner = 3;
+
+  repeated .wire7.fixture.Zeta zetas = 4;
+
+  repeated .wire7.fixture.Alpha.LabelsEntry labels = 5;
+
+  .wire7.fixture.Alpha.Kind kind = 6;
+
+  oneof choice {
+    string text = 1;
+    int32 number = 2;
+  }
+
+  message Inner {
+    int32 n = 1;
+  }
+
+  message LabelsEntry {
+    option map_entry = true;
+
+    string key = 1;
+
+    int64 value = 2;
+  }
+
+  enum Kind {
+    UNKNOWN = 0;
+    KNOWN = 1;
+  }
+}
+
+message Beta {
+  .wire7.fixture.Alpha.Inner inner = 1;
+
+  .wire7.fixture.Beta.Deep.Deeper deeper = 2;
+
+  message Deep {
+    message Deeper {
+      bool flag = 1;
+    }
+  }
+}

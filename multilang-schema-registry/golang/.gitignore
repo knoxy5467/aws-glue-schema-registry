@@ -1,0 +1,6 @@
+coverage.out
+*.out
+test-artifacts/
+build/
+zz_*_test.go
+!Makefile

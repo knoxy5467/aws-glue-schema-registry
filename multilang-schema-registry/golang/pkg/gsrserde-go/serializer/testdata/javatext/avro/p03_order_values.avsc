@@ -1,0 +1,1 @@
+{"type":"record","name":"Asc","fields":[{"name":"a","type":"int","order":"ascending"},{"name":"i","type":"int","order":"ignore"},{"name":"d","type":"int","order":"descending"}]}

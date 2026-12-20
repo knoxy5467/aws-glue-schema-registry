@@ -1,0 +1,1 @@
+{"type":"error","name":"Err","fields":[{"name":"m","type":"string"},{"name":"inner","type":{"type":"error","name":"Inner","fields":[]}}]}

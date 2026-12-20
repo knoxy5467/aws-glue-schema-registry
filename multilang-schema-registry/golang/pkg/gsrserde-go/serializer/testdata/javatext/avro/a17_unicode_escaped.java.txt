@@ -1,0 +1,1 @@
+{"type":"record","name":"Uni","namespace":"example.avro","doc":"café 😀","fields":[{"name":"s","type":"string","default":"café 😀"}]}

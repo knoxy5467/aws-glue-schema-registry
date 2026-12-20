@@ -1,0 +1,5 @@
+syntax = "proto3";
+package plan.us;
+message M {
+  string foo__bar = 1;
+}

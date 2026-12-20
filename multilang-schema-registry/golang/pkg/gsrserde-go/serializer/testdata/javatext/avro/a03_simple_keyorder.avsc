@@ -1,0 +1,1 @@
+{"fields":[{"type":"long","name":"id"},{"type":"string","name":"name"}],"name":"User","namespace":"example.avro","type":"record"}

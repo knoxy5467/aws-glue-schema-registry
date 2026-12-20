@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "Fx",
+  "namespace": "example.avro",
+  "fields": [
+    {"name": "h", "type": {"type": "fixed", "size": 16, "name": "MD5", "namespace": "other.ns"}},
+    {"name": "amount", "type": {"type": "bytes", "logicalType": "decimal", "precision": 9, "scale": 2}},
+    {"name": "when", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

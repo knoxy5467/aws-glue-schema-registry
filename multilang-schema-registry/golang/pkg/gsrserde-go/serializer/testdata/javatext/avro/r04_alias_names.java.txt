@@ -1,0 +1,1 @@
+{"type":"record","name":"R","namespace":"a","fields":[{"name":"f","type":"int","aliases":["g","h"]},{"name":"e","type":"int"},{"name":"n","type":{"type":"enum","name":"N","namespace":"c","symbols":["A"],"aliases":["N0","a.N1"]}}],"aliases":["X","b.Y","Y","Z"]}

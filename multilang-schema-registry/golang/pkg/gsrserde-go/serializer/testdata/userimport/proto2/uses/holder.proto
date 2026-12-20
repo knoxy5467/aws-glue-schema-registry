@@ -1,0 +1,53 @@
+syntax = "proto2";
+
+package uses.two;
+
+import "acme/custom.proto";
+import "metadata/metadata.proto";
+
+option java_outer_classname = "HolderProto";
+option cc_enable_arenas = true;
+
+message Holder {
+  required acme.Custom custom = 1;
+  optional string greeting = 2 [default = "say \"hi\"\n\ttab\\ 'q'"];
+  optional int32 count = 3 [default = -7];
+  optional double ratio = 4 [default = 2.5];
+  optional bool on = 5 [default = true];
+  optional acme.Level level = 6 [default = LEVEL_HIGH];
+  optional bytes blob = 7 [default = "a\001b"];
+  repeated int32 packed_ids = 8 [packed = true, deprecated = true];
+  optional string tagged = 9 [(metadata.metadata_key) = "owner", (metadata.metadata_value) = "team"];
+  optional string legacy = 10 [ctype = CORD];
+  optional int64 big = 11 [jstype = JS_STRING];
+  optional float small = 12 [default = inf];
+  extensions 100 to 199, 500 to 999;
+  reserved 300 to 399, 1000 to max;
+
+  message Empty {
+  }
+
+  message Open {
+    extensions 10 to max;
+  }
+
+  message Nested {
+    optional Mode mode = 1;
+
+    enum Mode {
+      option allow_alias = true;
+      reserved "MODE_GONE";
+      MODE_A = 0;
+      MODE_B = 1;
+      MODE_ALIAS = 1;
+    }
+  }
+}
+
+service Store {
+  option deprecated = true;
+  rpc Put (Holder) returns (Holder) {
+    option idempotency_level = IDEMPOTENT;
+    option deprecated = false;
+  }
+}

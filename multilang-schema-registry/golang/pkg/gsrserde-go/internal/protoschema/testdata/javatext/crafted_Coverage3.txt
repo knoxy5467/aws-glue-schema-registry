@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package crafted.three;
+
+import "additionalTypes/decimal.proto";
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+import "google/type/date.proto";
+import "google/type/latlng.proto";
+import "metadata/metadata.proto";
+
+option java_package = "crafted.three.pkg";
+option java_outer_classname = "Coverage3Proto";
+option java_multiple_files = true;
+option java_generic_services = true;
+option java_string_check_utf8 = true;
+option cc_generic_services = true;
+option cc_enable_arenas = true;
+option csharp_namespace = "Crafted.Three";
+option go_package = "example.com/crafted/three;three";
+option objc_class_prefix = "CTH";
+option php_class_prefix = "CT";
+option php_generic_services = true;
+option php_metadata_namespace = "Crafted\\Three\\Meta";
+option php_namespace = "Crafted\\Three";
+option py_generic_services = true;
+option ruby_package = "Crafted::Three";
+option swift_prefix = "CT";
+option optimize_for = LITE_RUNTIME;
+
+message Coverage3 {
+  reserved "gone";
+  reserved 30 to 35;
+
+  string plain = 3;
+
+  repeated .crafted.three.Coverage3.ItemsEntry items = 4;
+
+  repeated .crafted.three.Coverage3.SpansEntry spans = 5;
+
+  .google.protobuf.Any any = 10;
+
+  .google.protobuf.Duration dur = 11;
+
+  .google.protobuf.Struct st = 12;
+
+  .google.protobuf.Value val = 13;
+
+  .google.protobuf.StringValue sv = 14;
+
+  .google.protobuf.Int32Value iv = 15;
+
+  .google.protobuf.Empty empty = 16;
+
+  .google.protobuf.FieldMask mask = 17;
+
+  .google.type.Date day = 18;
+
+  .google.type.LatLng where = 19;
+
+  .additionalTypes.Decimal price = 20 [
+    metadata.metadata_key = "connect.schema",
+    metadata.metadata_value = "decimal"
+  ];
+
+  repeated int32 nums = 21;
+
+  repeated string tags = 22 [json_name = "tagList"];
+
+  .crafted.three.Coverage3.Mode mode = 23;
+
+  optional string maybe = 1;
+
+  optional int32 maybe_num = 2;
+
+  oneof first {
+    string a = 6;
+    int32 b = 7;
+  }
+
+  oneof second {
+    bool c = 8;
+    .crafted.three.Coverage3.Item d = 9;
+  }
+
+  message ItemsEntry {
+    option map_entry = true;
+  
+    string key = 1;
+  
+    .crafted.three.Coverage3.Item value = 2;
+  }
+
+  message SpansEntry {
+    option map_entry = true;
+  
+    int64 key = 1;
+  
+    .google.protobuf.Duration value = 2;
+  }
+
+  message Item {
+    string label = 1;
+  }
+
+  enum Mode {
+    MODE_UNSET = 0;
+    MODE_ON = 1;
+  }
+}
+
+message Deep {
+  .crafted.three.Deep.L1 l1 = 1;
+
+  message L1 {
+    .crafted.three.Deep.L1.L2 l2 = 1;
+  
+    message L2 {
+      .crafted.three.Deep.L1.L2.L3 l3 = 1;
+    
+      message L3 {
+        string s = 1;
+      
+        .crafted.three.Deep.L1.L2.L3.E e = 2;
+      
+        enum E {
+          E_ZERO = 0;
+          E_ONE = 1;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+com.amazonaws.services.schemaregistry.exception.AWSSchemaRegistryException: Could not generate schema from the type provided

@@ -1,0 +1,55 @@
+package com.amazonaws.services.schemaregistry.utils.apicurio.syntax2;
+
+message Tracking {
+  optional string origin = 1;
+
+  optional string destination = 2;
+
+  repeated string states = 10;
+
+  optional bytes trackingImage = 7;
+
+  oneof Status {
+    fixed64 trackingNum = 3;
+    sfixed64 referenceNum = 4;
+  }
+
+  oneof type {
+    .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.Foo type1 = 5;
+    uint32 type2 = 6;
+    .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.Message type3 = 9;
+  }
+}
+
+message Foo {
+  optional .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.Tracking tracking = 11;
+
+  optional string addressId = 12;
+}
+
+message Message {
+  required string name = 2;
+
+  required bool other_name = 3;
+
+  oneof thingy {
+    .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.Tracking namey = 1;
+    .com.amazonaws.services.schemaregistry.utils.apicurio.syntax2.Message.Game game = 5;
+  }
+
+  oneof thinger {
+    string namer = 4;
+  }
+
+  extensions 500 to 501;
+  extensions 503 to 503;
+
+  message Nested {
+    required string name = 2;
+  }
+
+  enum Game {
+    REDLIGHT = 22;
+    GREENLIGHT = 24;
+  }
+}

@@ -1,0 +1,7 @@
+{ "type" : "record", "name" : "Outer", "namespace" : "n.outer",
+  "fields" : [
+    { "name" : "inner", "type" : { "type" : "record", "name" : "Inner", "namespace" : "n.inner",
+        "fields" : [ { "name" : "x", "type" : "int" } ] } },
+    { "name" : "again", "type" : "n.inner.Inner" },
+    { "name" : "local", "type" : { "type" : "record", "name" : "Local", "fields" : [ { "name" : "y", "type" : "int" } ] } }
+  ] }

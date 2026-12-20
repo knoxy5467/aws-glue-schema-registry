@@ -1,0 +1,9 @@
+{"aliases":["R0"],"zprop":1,"doc":"d","namespace":"ns","name":"R","type":"record","aprop":2,
+ "fields":[
+  {"zf":1,"aliases":["f0"],"order":"descending","default":"A","doc":"fd","type":{"aliases":["E0"],"zprop":3,"default":"A","symbols":["A","B"],"doc":"ed","name":"E","type":"enum","aprop":4},"name":"e"},
+  {"name":"fx","type":{"aliases":["X0"],"zprop":5,"size":4,"doc":"xd","namespace":"o","name":"X","type":"fixed","aprop":6}},
+  {"name":"arr","type":{"zprop":7,"items":"int","type":"array","aprop":8}},
+  {"name":"mp","type":{"zprop":9,"values":"int","type":"map"}},
+  {"name":"pp","type":{"zprop":10,"type":"string"}},
+  {"name":"dec","type":{"zprop":11,"scale":1,"precision":4,"logicalType":"decimal","type":"bytes"}}
+ ]}

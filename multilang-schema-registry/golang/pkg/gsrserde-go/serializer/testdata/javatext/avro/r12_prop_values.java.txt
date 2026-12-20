@@ -1,0 +1,1 @@
+{"type":"record","name":"R","fields":[{"name":"a","type":"string","default":"?x"}],"p":[1000.0,1.5,0,12345678901234567890,"Infinity",-0.0,"é/\u001F",true,null,{"z":1,"a":{}}]}

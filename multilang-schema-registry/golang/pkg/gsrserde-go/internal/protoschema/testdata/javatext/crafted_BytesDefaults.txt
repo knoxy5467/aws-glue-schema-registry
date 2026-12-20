@@ -1,0 +1,19 @@
+package crafted.bytes;
+
+message Blobs {
+  optional bytes plain = 1 [default = \001\377];
+
+  optional bytes marked = 2 [
+    deprecated = true,
+    default = a, b]; c
+  ];
+
+  optional bytes quoted = 3 [default = say \"hi\" \'x\'\n];
+
+  optional bytes empty = 4 [default = ];
+
+  optional string text = 5 [
+    deprecated = true,
+    default = "t"
+  ];
+}

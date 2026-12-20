@@ -1,0 +1,7 @@
+{
+  "type": "enum",
+  "name": "Suit",
+  "namespace": "example.avro",
+  "symbols": ["SPADES", "HEARTS"],
+  "default": "SPADES"
+}

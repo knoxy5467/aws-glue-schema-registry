@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package acme;
+
+message Custom {
+  optional int32 n = 1;
+}
+
+enum Level {
+  LEVEL_LOW = 0;
+  LEVEL_HIGH = 1;
+}

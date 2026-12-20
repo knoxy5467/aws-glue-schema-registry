@@ -1,0 +1,7 @@
+{
+	"type": "record",
+	"name": "Tabs",
+	"fields": [
+		{"name": "a", "type": "int"}
+	]
+}

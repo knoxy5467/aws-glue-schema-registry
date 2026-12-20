@@ -1,0 +1,96 @@
+syntax = "proto2";
+
+package crafted.two;
+
+import public "google/protobuf/any.proto";
+import "google/protobuf/descriptor.proto";
+import "metadata/metadata.proto";
+
+option java_package = "crafted.two.pkg";
+option java_outer_classname = "Coverage2Proto";
+option java_multiple_files = true;
+option optimize_for = CODE_SIZE;
+option cc_enable_arenas = false;
+option deprecated = true;
+option (file_tag) = "two";
+
+extend google.protobuf.FileOptions {
+  optional string file_tag = 51000;
+}
+
+extend google.protobuf.MessageOptions {
+  optional string msg_tag = 51001;
+}
+
+extend google.protobuf.FieldOptions {
+  optional int32 field_tag = 51002;
+}
+
+enum Kind {
+  option allow_alias = true;
+  KIND_UNSET = 0;
+  KIND_A = 1;
+  KIND_ALIAS = 1 [deprecated = true];
+  KIND_B = 2;
+  reserved 5 to 10;
+  reserved 20;
+  reserved "OLD_KIND";
+}
+
+message Base {
+  option (msg_tag) = "base";
+  extensions 100 to max;
+  extensions 50 to 60;
+  reserved 5, 7 to 9;
+  reserved "old_a", "old_b";
+
+  optional string name = 1 [default = "a\"b\\c\n\t\x01\u00e9"];
+  required int32 id = 2 [default = -7];
+  optional bytes blob = 3 [default = "\001\377"];
+  optional double ratio = 4 [default = inf];
+  optional double neg = 22 [default = -inf];
+  optional double nan = 23 [default = nan];
+  optional float f = 6 [default = 1.5];
+  optional float tiny = 24 [default = 1e-7];
+  optional Kind kind = 10 [default = KIND_B];
+  optional bool flag = 25 [default = true];
+  optional int64 big = 26 [default = 9007199254740993, jstype = JS_STRING];
+  optional uint64 ubig = 27 [default = 18446744073709551615];
+  repeated int32 packed_ids = 12 [packed = true];
+  repeated int32 loose_ids = 13 [packed = false];
+  optional string cord = 14 [ctype = CORD];
+  optional string named = 16 [json_name = "customJson"];
+  optional int32 tagged = 17 [(field_tag) = 5, deprecated = true, (metadata.metadata_key) = "k", (metadata.metadata_value) = "v"];
+  optional group Grp = 11 {
+    optional int32 gx = 1;
+    repeated string gy = 2;
+  }
+  oneof pick {
+    string p1 = 18;
+    int32 p2 = 19;
+  }
+  map<string, Kind> by_name = 21;
+  optional google.protobuf.Any any = 28;
+
+  message Nested {
+    extend Base {
+      optional int32 nested_ext = 101;
+    }
+    optional int32 n = 1;
+  }
+}
+
+extend Base {
+  optional int32 top_ext = 100;
+}
+
+service Svc {
+  option deprecated = true;
+  rpc Unary (Base) returns (Base) {
+    option deprecated = true;
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc ServerStream (Base) returns (stream Base);
+  rpc ClientStream (stream Base) returns (Base);
+  rpc Bidi (stream Base) returns (stream Base);
+}

@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package crafted.three;
+
+import "additionalTypes/decimal.proto";
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+import "google/type/date.proto";
+import "google/type/latlng.proto";
+import "metadata/metadata.proto";
+
+option java_package = "crafted.three.pkg";
+option java_outer_classname = "Coverage3Proto";
+option java_multiple_files = true;
+option java_generate_equals_and_hash = true;
+option java_string_check_utf8 = true;
+option optimize_for = LITE_RUNTIME;
+option go_package = "example.com/crafted/three;three";
+option cc_enable_arenas = true;
+option cc_generic_services = true;
+option java_generic_services = true;
+option py_generic_services = true;
+option php_generic_services = true;
+option objc_class_prefix = "CTH";
+option csharp_namespace = "Crafted.Three";
+option swift_prefix = "CT";
+option php_class_prefix = "CT";
+option php_namespace = "Crafted\\Three";
+option php_metadata_namespace = "Crafted\\Three\\Meta";
+option ruby_package = "Crafted::Three";
+
+message Coverage3 {
+  optional string maybe = 1;
+  optional int32 maybe_num = 2;
+  string plain = 3;
+  map<string, Item> items = 4;
+  map<int64, google.protobuf.Duration> spans = 5;
+  oneof first {
+    string a = 6;
+    int32 b = 7;
+  }
+  oneof second {
+    bool c = 8;
+    Item d = 9;
+  }
+  google.protobuf.Any any = 10;
+  google.protobuf.Duration dur = 11;
+  google.protobuf.Struct st = 12;
+  google.protobuf.Value val = 13;
+  google.protobuf.StringValue sv = 14;
+  google.protobuf.Int32Value iv = 15;
+  google.protobuf.Empty empty = 16;
+  google.protobuf.FieldMask mask = 17;
+  google.type.Date day = 18;
+  google.type.LatLng where = 19;
+  additionalTypes.Decimal price = 20 [(metadata.metadata_key) = "connect.schema", (metadata.metadata_value) = "decimal"];
+  repeated int32 nums = 21;
+  repeated string tags = 22 [json_name = "tagList"];
+  reserved 30 to 35;
+  reserved "gone";
+  message Item {
+    string label = 1;
+  }
+  enum Mode {
+    MODE_UNSET = 0;
+    MODE_ON = 1;
+  }
+  Mode mode = 23;
+}
+
+message Deep {
+  message L1 {
+    message L2 {
+      message L3 {
+        enum E {
+          E_ZERO = 0;
+          E_ONE = 1;
+        }
+        string s = 1;
+        E e = 2;
+      }
+      L3 l3 = 1;
+    }
+    L2 l2 = 1;
+  }
+  L1 l1 = 1;
+}
