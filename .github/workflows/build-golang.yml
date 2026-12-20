@@ -1,0 +1,111 @@
+name: Build Golang
+
+on:
+  push:
+    paths:
+      - 'multilang-schema-registry/golang/**'
+      - 'multilang-schema-registry/GolangDemoGSRKafka/**'
+      - '.github/workflows/build-golang.yml'
+  pull_request:
+    paths:
+      - 'multilang-schema-registry/golang/**'
+      - 'multilang-schema-registry/GolangDemoGSRKafka/**'
+      - '.github/workflows/build-golang.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-golang:
+    continue-on-error: false
+    timeout-minutes: 50
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: multilang-schema-registry/golang
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache-dependency-path: |
+            multilang-schema-registry/golang/go.sum
+            multilang-schema-registry/golang/integration-tests/go.sum
+            multilang-schema-registry/GolangDemoGSRKafka/go.sum
+
+      - name: Show Go version
+        run: go version
+
+      - name: Check gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files are not gofmt formatted:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Go build
+        run: go build ./...
+
+      - name: Go vet
+        run: go vet ./...
+
+      - name: Install staticcheck and govulncheck
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@2026.2.2
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Staticcheck
+        run: staticcheck ./...
+
+      - name: Go test with race detector
+        run: go test -race -count=1 ./...
+
+      - name: Build, vet and test the integration test module
+        working-directory: multilang-schema-registry/golang/integration-tests
+        run: |
+          go build ./...
+          go vet ./...
+          staticcheck ./...
+          go test -race -count=1 ./...
+
+      - name: Build, vet and test the demo module
+        working-directory: multilang-schema-registry/GolangDemoGSRKafka
+        run: |
+          go build ./...
+          go vet ./...
+          staticcheck ./...
+          go test -race -count=1 ./...
+
+      # The gate fails on reachable vulnerabilities that are not on its
+      # allowlist. It scans the standard library too. It therefore needs the
+      # newest 1.27.x toolchain that setup-go resolves above.
+      - name: Govulncheck gate
+        run: |
+          scripts/govulncheck-gate.sh .
+          GOVULN_TAGS=integration scripts/govulncheck-gate.sh integration-tests
+          scripts/govulncheck-gate.sh ../GolangDemoGSRKafka
+
+      - name: Go vet integration tests
+        working-directory: multilang-schema-registry/golang/integration-tests
+        run: go vet -tags=integration ./...
+
+      # Runs the tagged scenarios against a Kafka container and the in-process
+      # fake Glue service. The dead proxy makes any call that would reach AWS
+      # fail instead of leaving the runner.
+      - name: Integration tests against fake Glue
+        working-directory: multilang-schema-registry/golang/integration-tests
+        env:
+          AWS_INTEGRATION: '1'
+          HTTPS_PROXY: http://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+          NO_PROXY: localhost,127.0.0.1,::1
+        run: go test -tags integration -count=1 -timeout 15m ./...
